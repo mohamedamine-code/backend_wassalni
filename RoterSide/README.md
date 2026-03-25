@@ -2,6 +2,29 @@
 
 This project collects GPS data from a router and serves the latest location through a Flask API.
 
+## Recent Modifications (March 2026)
+
+The backend was updated with a new aggregated endpoint that combines multiple GPS reads in one call.
+
+- Added a new route: GET /api/snapshot
+- This route runs 3 internal reads in parallel:
+  - latest GPS data
+  - GPS history
+  - vehicle status
+- Response format:
+
+```json
+{
+  "latest": { ... },
+  "history": [ ... ],
+  "status": { ... }
+}
+```
+
+- The history sub-query is cached server-side for 60 seconds to reduce repeated processing.
+- Error handling was added: if one sub-query fails, the endpoint returns HTTP 500 and includes the failed part name.
+- Existing endpoints were kept unchanged and still work as before.
+
 ## Project Structure
 
 ```text
