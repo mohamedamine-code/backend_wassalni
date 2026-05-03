@@ -29,9 +29,9 @@ The backend was updated with a new aggregated endpoint that combines multiple GP
 
 ```text
 files/
-├─ gps_v51.py
+├─ gps_v59.py
 └─ FlaskServer/
-   └─ server.py
+  └─ server.py
 ```
 
 ## Overview
@@ -43,7 +43,7 @@ files/
 
 ## Components
 
-### Router Script: gps_v51.py
+### Router Script: gps_v59.py
 
 - Runs periodically on the router using OPS.
 - Executes:
@@ -60,7 +60,7 @@ display gps 0
 - Pushes values to:
 
 ```text
-http://<SERVER_HOST>/api/gps/<lat>/<lon>/<spd>/<alt>
+http://<SERVER_HOST>/api/gps/<secret>/<lat>/<lon>/<spd>/<alt>/<bus_id>
 ```
 
 ### Flask API: FlaskServer/server.py
@@ -78,25 +78,27 @@ http://<HOST>:5000
 
 | Method | Route | Description |
 |---|---|---|
-| GET | /api/gps/<lat>/<lon>/<spd>/<alt> | Router submits one GPS sample via URL path |
+| GET | /api/gps/<secret>/<lat>/<lon>/<spd>/<alt>/<bus_id> | Router submits one GPS sample via URL path |
 | GET | /api/gps | Client reads latest GPS sample |
 | POST | /api/gps | Fallback JSON update route |
+| GET | /health | Backend health status |
 
-### 1) GET /api/gps/<lat>/<lon>/<spd>/<alt>
+### 1) GET /api/gps/<secret>/<lat>/<lon>/<spd>/<alt>/<bus_id>
 
 Purpose: Router pushes GPS values.
 
 Example request path:
 
 ```text
-/api/gps/36.8065/10.1815/45.2/120.0
+/api/gps/<secret>/36.8065/10.1815/45.2/120.0/BUS-42
 ```
 
 Example response:
 
 ```json
 {
-  "status": "ok"
+  "message": "GPS data stored",
+  "id": "<mongodb_id>"
 }
 ```
 
@@ -141,10 +143,10 @@ Example response:
 
 ## Quick Start
 
-Install dependency:
+Install dependencies:
 
 ```bash
-pip install flask
+pip install flask pymongo
 ```
 
 Run server:
@@ -171,8 +173,11 @@ http://0.0.0.0:5000
 
 ## Configuration Notes
 
-- Update SERVER_HOST in gps_v51.py to your public host or ngrok domain.
-- Current router host value is set in gps_v51.py.
+- Update SERVER_HOST in gps_v59.py to your public host or ngrok domain.
+- Current router host value is set in gps_v59.py.
+- Optional environment variables:
+  - ROUTER_SECRET (default: router-transtu-secret)
+  - MONGO_URI (default: mongodb://localhost:27017/)
 - Start ngrok from PowerShell with:
 
 ```powershell

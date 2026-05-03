@@ -3,21 +3,18 @@ import ops
 import re
 
 SERVER_HOST = "janae-categorical-adaptively.ngrok-free.dev"
+ROUTER_SECRET = "router-transtu-secret"
 
 def ops_condition(ops):
-    status, err = ops.timer.relative("t1", 60)
+    status, err = ops.timer.relative("t1", 20)
     return status
 
 def ops_execute(ops):
     try:
-        # Step 1: wake up the 4G connection by pinging first
         handle0, err0 = ops.cli.open()
-        ops.cli.execute(handle0, "ping 8.8.8.8")
-        ops.cli.execute(handle0, "ping 8.8.8.8")
         ops.cli.execute(handle0, "ping 8.8.8.8")
         ops.cli.close(handle0)
 
-        # Step 2: read GPS
         handle, err = ops.cli.open()
         result, n1, n2 = ops.cli.execute(handle, "display gps 0")
         ops.cli.close(handle)
@@ -32,13 +29,13 @@ def ops_execute(ops):
             lon_v = lon.group(1)
             spd_v = spd.group(1) if spd else "0.0"
             alt_v = alt.group(1) if alt else "0.0"
+            vehicle_id = "M5"
 
-            url = "http://" + SERVER_HOST + "/api/gps/" + lat_v + "/" + lon_v + "/" + spd_v + "/" + alt_v
+            url = ("http://" + SERVER_HOST + "/api/gps/" + ROUTER_SECRET +"/" + lat_v + "/" + lon_v + "/" + spd_v + "/" + alt_v + "/" + vehicle_id)
 
-            # Step 3: send GPS data
             handle2, err2 = ops.cli.open()
             ops.cli.execute(handle2, "system-view")
-            ops.cli.execute(handle2, "http get url " + url)
+            ops.cli.execute(handle2, "http get -c 1 url " + url)
             ops.cli.close(handle2)
     except Exception:
         pass

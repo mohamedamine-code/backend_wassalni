@@ -1,0 +1,86 @@
+[
+  {
+    "id": "m3_1",
+    "name": "M3 Station 1",
+    "line": "M3",
+    "lat": 36.8190,
+    "lng": 10.1720
+  },
+  {
+    "id": "m3_2",
+    "name": "M3 Station 2",
+    "line": "M3",
+    "lat": 36.8210,
+    "lng": 10.1680
+  },
+  {
+    "id": "m3_3",
+    "name": "M3 Station 3",
+    "line": "M3",
+    "lat": 36.8230,
+    "lng": 10.1650
+  },
+  {
+    "id": "m3_4",
+    "name": "M3 Station 4",
+    "line": "M3",
+    "lat": 36.8260,
+    "lng": 10.1600
+  },
+  {
+    "id": "m3_5",
+    "name": "M3 Station 5",
+    "line": "M3",
+    "lat": 36.8400,
+    "lng": 10.1700
+  },
+  {
+    "id": "m3_6",
+    "name": "M3 Station 6",
+    "line": "M3",
+    "lat": 36.8480,
+    "lng": 10.1750
+  },
+  {
+    "id": "m3_7",
+    "name": "M3 Station 7",
+    "line": "M3",
+    "lat": 36.8600,
+    "lng": 10.1900
+  },
+  {
+    "id": "m5_1",
+    "name": "M5 Station 1",
+    "line": "M5",
+    "lat": 36.8190,
+    "lng": 10.1720
+  },
+  {
+    "id": "m5_2",
+    "name": "M5 Station 2",
+    "line": "M5",
+    "lat": 36.8175,
+    "lng": 10.1785
+  },
+  {
+    "id": "m5_3",
+    "name": "M5 Station 3",
+    "line": "M5",
+    "lat": 36.8200,
+    "lng": 10.1830
+  },
+  {
+    "id": "m5_4",
+    "name": "M5 Station 4",
+    "line": "M5",
+    "lat": 36.8280,
+    "lng": 10.1900
+  },
+  {
+    "id": "m5_5",
+    "name": "M5 Station 5",
+    "line": "M5",
+    "lat": 36.8320,
+    "lng": 10.1970
+  }
+]
